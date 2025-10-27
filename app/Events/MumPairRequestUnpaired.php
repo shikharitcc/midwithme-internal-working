@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Events;
+
+use App\Models\MumPairRequest;
+use Appetiser\Auth\Models\User;
+use Appetiser\Chat\Enums\ChannelEvent;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class MumPairRequestUnpaired
+{
+    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    /**
+     * Create a new event instance.
+     */
+    public function __construct(public MumPairRequest $mumPairRequest, public User $unpairedByUser)
+    {
+        //
+    }
+
+    /**
+     * Get the channels the event should broadcast on.
+     *
+     * @return array<int, \Illuminate\Broadcasting\Channel>
+     */
+    public function broadcastOn(): array
+    {
+        return [
+            new PrivateChannel('channel-name'),
+        ];
+    }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "appetiser/location",
+  "description": "Location Module",
+  "homepage": "https://gitlab.com/appetiser/backend-laravel-module-template",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "doctrine/dbal": "^3.4",
+    "guzzlehttp/guzzle": "^7.0",
+    "illuminate/support": "^10.9.0",
+    "konekt/concord": "^1.10.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "Appetiser\\Location\\": "src/",
+      "Appetiser\\Location\\Seeds\\": "src/resources/database/seeds"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {}
+  },
+  "authors": [
+    {
+      "name": "Anthony Alaan",
+      "email": "anthony.alaan@appetiser.com.au",
+      "homepage": "https://gitlab.com/anthony.alaan.appetiser",
+      "role": "Developer"
+    }
+  ],
+  "extra": {
+    "laravel": {
+      "providers": [],
+      "dont-discover": [
+      ]
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "composer/package-versions-deprecated": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

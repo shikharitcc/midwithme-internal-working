@@ -1,0 +1,51 @@
+{
+  "name": "appetiser/sms",
+  "description": "SMS Module",
+  "homepage": "https://gitlab.com/appetiser/baseplate/backend/sms-module",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "aws/aws-sdk-php": "^3.261",
+    "bensampo/laravel-enum": "^6.3",
+    "doctrine/dbal": "^3.4",
+    "guzzlehttp/guzzle": "^7.0",
+    "illuminate/support": "^10.9.0",
+    "konekt/concord": "^1.10.2",
+    "twilio/sdk": "^7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Appetiser\\Sms\\": "src/",
+      "Appetiser\\Sms\\Seeds\\": "src/resources/database/seeds"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {}
+  },
+  "authors": [
+    {
+      "name": "Anthony Alaan",
+      "email": "anthony.alaan@appetiser.com.au",
+      "homepage": "https://gitlab.com/anthony.alaan.appetiser",
+      "role": "Developer"
+    }
+  ],
+  "extra": {
+    "laravel": {
+      "providers": [],
+      "dont-discover": [
+      ]
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "composer/package-versions-deprecated": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

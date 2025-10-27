@@ -1,0 +1,39 @@
+<?php
+
+use App\Models\UserActivityLog;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('user_activity_logs', function (Blueprint $table) {
+            $table->dropForeign(['user_id']);
+            $table->dropColumn('user_id');
+
+            $table->unsignedInteger('accountable_id')->after('id');
+            $table->string('accountable_type')->after('accountable_id');
+            $table->index(['accountable_id', 'accountable_type']);
+        });
+
+        UserActivityLog::truncate();
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('user_activity_logs', function (Blueprint $table) {
+            // $table->dropMorphs('accountable');
+
+            $table->unsignedBigInteger('user_id')->nullable()->after('id');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+        });
+    }
+};

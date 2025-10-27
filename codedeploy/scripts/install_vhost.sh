@@ -1,0 +1,27 @@
+#!/bin/bash
+
+FILENAME=api.conf
+SERVER_NAME=api.midwithme.com.au
+CMS_SERVER_NAME=admin.midwithme.com.au
+SERVER_LOGS=apiproduction
+
+if [[ "$DEPLOYMENT_GROUP_NAME" == *-dev-asg ]]
+then
+    # this only executes when only in development asg
+    SERVER_NAME=api.midwithme.appetiserdev.tech
+    CMS_SERVER_NAME=admin.midwithme.appetiserdev.tech
+    SERVER_LOGS=apidevelopment
+fi
+
+
+cp /var/www/api/codedeploy/nginx/vhost.conf /etc/nginx/sites-available/$FILENAME
+
+ln -sf /etc/nginx/sites-available/$FILENAME /etc/nginx/sites-enabled/$FILENAME
+
+sed -i -e "s/{{SERVER_NAME}}/$SERVER_NAME/g" /etc/nginx/sites-available/$FILENAME
+
+sed -i -e "s/{{CMS_SERVER_NAME}}/$CMS_SERVER_NAME/g" /etc/nginx/sites-available/$FILENAME
+
+sed -i -e "s/{{SERVER_LOGS}}/$SERVER_LOGS/g" /etc/nginx/sites-available/$FILENAME
+
+mkdir -p /var/log/nginx/${SERVER_LOGS}/

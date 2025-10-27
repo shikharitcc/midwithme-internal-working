@@ -1,0 +1,55 @@
+stages:
+  - test
+
+# Cache libraries between jobs
+cache:
+  key: $CI_COMMIT_REF_SLUG
+  paths:
+    - vendor/
+
+before_script:
+  # Update and install required packages
+  - apt-get update -y
+
+  # Install additional required packages
+  - apt-get install -y lsb-release apt-transport-https ca-certificates software-properties-common gnupg wget git
+
+  # Add PHP repository and install PHP and extensions
+  - wget -qO - https://packages.sury.org/php/apt.gpg | apt-key add -
+  - echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/php.list
+  - apt-get update
+  - apt-get install -y php8.2 php8.2-{common,mysql,xml,xmlrpc,curl,gd,imagick,cli,dev,imap,mbstring,opcache,soap,zip,redis,intl,bcmath}
+
+  # Install Composer
+  - wget -q -O composer-setup.php https://getcomposer.org/installer
+  - php composer-setup.php --install-dir=/usr/local/bin --filename=composer --version=2.6.6
+
+  # Preconfigure MySQL to avoid password prompt
+  - echo "mysql-server mysql-server/root_password password root" | debconf-set-selections
+  - echo "mysql-server mysql-server/root_password_again password root" | debconf-set-selections
+
+  # Install MySQL
+  - wget https://dev.mysql.com/get/mysql-apt-config_0.8.29-1_all.deb
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y ./mysql-apt-config_0.8.29-1_all.deb
+  - apt-get update
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y mysql-server
+
+  # Start MySQL service
+  - /usr/sbin/mysqld --daemonize --user=root
+
+  # Ensure MySQL is running and create the database
+  - mysqladmin -u root -proot version
+  - mysql -u root -proot -e "CREATE DATABASE IF NOT EXISTS testing;"
+
+  # Set up the application
+  - cp .env.ci .env
+  - cat .env
+  - composer install --dev
+  - php artisan key:generate
+  - php artisan migrate
+  - php artisan db:seed
+
+test:
+  stage: test
+  script:
+    - php artisan test --parallel --processes=3

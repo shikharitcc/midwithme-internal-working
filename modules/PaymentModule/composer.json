@@ -1,0 +1,51 @@
+{
+  "name": "appetiser/payment",
+  "description": "Payment Module",
+  "homepage": "https://gitlab.com/appetiser/baseplate/backend/payment-module",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "bensampo/laravel-enum": "^6.3",
+    "doctrine/dbal": "^3.4",
+    "guzzlehttp/guzzle": "^7.0",
+    "illuminate/support": "^10.9.0",
+    "konekt/concord": "^1.10.2",
+    "laravel/cashier": "^14.8",
+    "league/glide-laravel": "^1.0",
+    "spatie/laravel-data": "^3.9",
+    "spatie/laravel-query-builder": "^5.0.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Appetiser\\Payment\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {}
+  },
+  "authors": [
+    {
+      "name": "Bryan Mulingbayan",
+      "email": "bryan.mulingbayan@appetiser.com.au",
+      "homepage": "https://gitlab.com/bryan.mulingbayan.appetiser",
+      "role": "Developer"
+    }
+  ],
+  "extra": {
+    "laravel": {
+      "providers": [],
+      "dont-discover": []
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "composer/package-versions-deprecated": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

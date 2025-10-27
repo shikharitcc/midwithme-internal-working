@@ -1,0 +1,6 @@
+
+In BaseStripeClient.php line 257:
+                                      
+  api_key cannot be the empty string  
+                                      
+

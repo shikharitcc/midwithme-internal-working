@@ -1,0 +1,81 @@
+{
+    "name": "appetiser/chat",
+    "description": "Chat Module",
+    "homepage": "https://gitlab.com/appetiser/backend-laravel-module-template",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "bensampo/laravel-enum": "^6.3",
+        "doctrine/dbal": "^3.4",
+        "guzzlehttp/guzzle": "^7.0",
+        "illuminate/support": "^10.9.0",
+        "konekt/concord": "^1.10.2",
+        "laravel/sanctum": "^3.0",
+        "shweshi/opengraph": "^1.1",
+        "spatie/laravel-medialibrary": "^10.1",
+        "spatie/laravel-query-builder": "^5.1",
+        "spatie/laravel-schemaless-attributes": "^2.3",
+        "staudenmeir/eloquent-eager-limit": "^1.6",
+        "staudenmeir/eloquent-has-many-deep": "^1.7",
+        "staudenmeir/eloquent-json-relations": "^1.1"
+    },
+    "require-dev": {
+        "nunomaduro/collision": "^7.0",
+        "nunomaduro/larastan": "^v2.0.0",
+        "nunomaduro/phpinsights": "^2.0",
+        "phpunit/phpunit": "^10.0",
+        "psalm/plugin-phpunit": "^0.16.1",
+        "squizlabs/php_codesniffer": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Appetiser\\Chat\\": "src/",
+            "Appetiser\\Chat\\Seeds\\": "src/resources/database/seeds"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {}
+    },
+    "authors": [
+        
+        {
+            "name": "Anthony Alaan",
+            "email": "anthony.alaan@appetiser.com.au",
+            "homepage": "https://gitlab.com/anthony.alaan.appetiser",
+            "role": "Developer"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "dont-discover": [
+                "ably/ably-php-laravel",
+                "laravel/horizon"
+            ]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "composer/package-versions-deprecated": true
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test-f": "vendor/bin/phpunit --filter",
+        "analyze": "vendor/bin/phpstan analyze",
+        "canvas": "exec canvas",
+        "insights": "vendor/bin/phpinsights",
+        "check-code-quality": [
+            "@analyze",
+            "@test",
+            "@insights"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
