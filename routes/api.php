@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\HospitalController;
 use App\Http\Controllers\Api\V1\InterestController;
 use App\Http\Controllers\Api\V1\Mums\QualifyController;
 use App\Http\Controllers\Api\V1\Mums\WaitlistController;
+use App\Http\Controllers\Api\V1\UserActivityController;
 use App\Http\Controllers\Api\V1\UserNotificationSettingController;
 use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\HelpCentreController;
@@ -32,6 +33,10 @@ Route::prefix('v1')
         Route::post('contact-submission', ContactSubmissionController::class)->middleware('recaptcha')->name('contact-submission');
 
         Route::group(['middleware' => 'auth:api'], function () {
+
+            // New route to update last login timestamp
+            Route::post('update-activity', [UserActivityController::class, 'updateLastLogin'])->name('update-activity');
+
             Route::post('help-centre', HelpCentreController::class)->middleware('recaptcha')->name('help-centre');
             Route::get('/articles', ArticleController::class)->name('articles');
             Route::post('avatar/s3-upload-signed-url/generate', [AvatarS3UploadSignedUrlController::class, 'generate']);
